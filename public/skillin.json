@@ -1,0 +1,9 @@
+{
+  "name": "Dawn Loaf",
+  "brief": "Dawn Loaf is a bakery app for customers who want a sourdough loaf. Every morning the baker puts 20 fresh loaves online, and customers reserve one before they sell out. The main screens are today's loaves, my reservation, and a baker page that lists all reservations.",
+  "pages": [
+    {"name": "Today's loaves", "path": "/"},
+    {"name": "My reservation", "path": "/#/reservation"},
+    {"name": "Baker", "path": "/#/baker"}
+  ]
+}
