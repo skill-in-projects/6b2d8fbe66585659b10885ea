@@ -18,6 +18,8 @@ export default function BakerPage() {
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
   const [resting, setResting] = useState(false)
+  const [race, setRace] = useState(null)
+  const [racing, setRacing] = useState(false)
 
   function show(board) {
     setPublished(board.published)
@@ -59,6 +61,22 @@ export default function BakerPage() {
       fail(err)
     } finally {
       setBusy(false)
+    }
+  }
+
+  async function fireTogether() {
+    setRacing(true)
+    setMessage('')
+    try {
+      const result = await api('/baker/race', { method: 'POST' })
+      const winners = result.answers.filter((item) => item.result === 'Reserved').length
+      setRace(result)
+      setMessage(`Done: ${winners} of ${result.answers.length} requests got a loaf.`)
+      show(await fetchBoard())
+    } catch (err) {
+      fail(err)
+    } finally {
+      setRacing(false)
     }
   }
 
@@ -109,6 +127,58 @@ export default function BakerPage() {
             </div>
           )}
         </>
+      )}
+
+      <h2>Fire together</h2>
+      <p className="muted">Sends 50 reservation requests at the same moment for the last 2 loaves.</p>
+      <div className="baker-actions">
+        <button className="btn" onClick={fireTogether} disabled={racing}>
+          {racing ? 'Sending 50 requests…' : 'Fire together'}
+        </button>
+      </div>
+
+      {race && (
+        <div className="race-grid">
+          <div className="card">
+            <h3>Each answer</h3>
+            <ol className="race-list">
+              {race.answers.map((item) => (
+                <li key={item.buyer}>
+                  {item.buyer}: <strong>{item.result}</strong>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="card">
+            <h3>Reservations</h3>
+            {race.reservations.length === 0 ? (
+              <p className="muted">No reservations.</p>
+            ) : (
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Customer</th>
+                      <th>Reserved at</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {race.reservations.map((item) => (
+                      <tr key={item.customerName}>
+                        <td>{item.customerName}</td>
+                        <td>{formatTime(item.reservedAt)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+          <div className="card">
+            <h3>Loaves left</h3>
+            <p className="big-number">{race.loavesLeft}</p>
+          </div>
+        </div>
       )}
     </section>
   )

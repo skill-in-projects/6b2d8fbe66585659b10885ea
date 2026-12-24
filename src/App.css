@@ -227,6 +227,36 @@ th {
   font-size: 0.9rem;
 }
 
+.race-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.race-grid .card {
+  min-width: 0;
+}
+
+.race-grid h3 {
+  margin: 0 0 0.5rem;
+  color: var(--crust);
+}
+
+.race-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.big-number {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--crust);
+}
+
 .resting {
   min-height: 100vh;
   display: flex;
